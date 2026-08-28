@@ -56,6 +56,43 @@ export async function narrate(
       return j.choices?.[0]?.message?.content?.trim() || null;
     }
 
+    if (cfg.AI_PROVIDER === "gemini") {
+      const model = cfg.AI_MODEL || "gemini-3.6-flash";
+      const res = await withTimeout(
+        fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
+          {
+            method: "POST",
+            headers: {
+              "x-goog-api-key": cfg.AI_API_KEY,
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              systemInstruction: { parts: [{ text: system }] },
+              contents: [{ role: "user", parts: [{ text: userPrompt }] }],
+              generationConfig: {
+                temperature: 0.3,
+                maxOutputTokens: maxTokens,
+              },
+            }),
+          }
+        ),
+        9000
+      );
+      if (!res.ok) return null;
+      const j = (await res.json()) as {
+        candidates?: {
+          content?: { parts?: { text?: string }[] };
+        }[];
+      };
+      const text =
+        j.candidates?.[0]?.content?.parts
+          ?.map((p) => p.text ?? "")
+          .join("")
+          .trim() || null;
+      return text || null;
+    }
+
     if (cfg.AI_PROVIDER === "anthropic") {
       const res = await withTimeout(
         fetch("https://api.anthropic.com/v1/messages", {

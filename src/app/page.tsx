@@ -46,6 +46,14 @@ export default async function Landing() {
       riskBand: r.riskBand,
       verdict: r.verdict,
     }));
+    // One card per fixture — multiple predictions on the same match would
+    // otherwise duplicate React keys on the landing grid.
+    const seenFixture = new Set<string>();
+    sampleCards = sampleCards.filter((c) => {
+      if (seenFixture.has(c.fixtureId)) return false;
+      seenFixture.add(c.fixtureId);
+      return true;
+    });
   } catch {
     /* database not reachable yet — static fallback */
   }

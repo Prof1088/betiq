@@ -63,7 +63,7 @@ npm run dev
 |---|---|---|
 | `MPESA_ENVIRONMENT` | `simulated` / `sandbox` / `production` | `simulated` runs the **full real callback code path** for local testing — no M-PESA prompt, but all webhook/validation/subscription logic executes |
 | `SPORTS_DATA_PROVIDER` | `mock` / `apifootball` / `footballdata` / `sportmonks` | `mock` = demo data with site-wide "DEMO DATA" banner (§72). Supply a real key for live data |
-| `AI_PROVIDER` | `openai` / `anthropic` | Optional — template fallback used when absent |
+| `AI_PROVIDER` | `openai` / `anthropic` / `gemini` | Optional — template fallback used when absent |
 
 ### Adding Real API Keys
 
@@ -94,7 +94,7 @@ UI (Next.js App Router, mobile-first)
     → Prediction Engine (Poisson DC + form ensemble → calibrate → risk/value/confidence/verdict/AVOID)
     → AI narration (LLM or template — engine facts only, never invents stats)
     → Sports Data Layer (provider interface + Redis/memory cache)
-      → External Providers (Daraja M-PESA, API-Football/football-data/Sportmonks, OpenAI/Anthropic)
+      → External Providers (Daraja M-PESA, API-Football/football-data/Sportmonks, OpenAI/Anthropic/Gemini)
 ```
 
 ### Key Files

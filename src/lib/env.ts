@@ -15,7 +15,9 @@ const EnvSchema = z.object({
   SESSION_SECRET: z.string().optional(),
   CRON_SECRET: z.string().default("dev-only-cron-secret"),
 
-  AI_PROVIDER: z.enum(["openai", "anthropic", "none"]).default("none"),
+  AI_PROVIDER: z
+    .enum(["openai", "anthropic", "gemini", "none"])
+    .default("none"),
   AI_API_KEY: z.string().optional(),
   AI_MODEL: z.string().optional(),
 

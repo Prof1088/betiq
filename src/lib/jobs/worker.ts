@@ -81,10 +81,15 @@ export async function runCycle(): Promise<{
 const RUN_ONCE = process.env.WORKER_RUN_ONCE === "1";
 
 function isDirectRun(): boolean {
-  // Works under tsx/ESM and CommonJS alike.
-  return (
-    process.argv[1]?.replace(/\\/g, "/").includes("worker") ?? false
-  );
+  // Never self-start inside Next.js — neither during production builds (module
+  // evaluation happens in Next's `jest-worker/processChild.js`, whose path
+  // contains "worker"!) nor in server runtime. The pipeline is invoked there
+  // via POST /api/cron instead.
+  if (process.env.NEXT_PHASE === "phase-production-build") return false;
+  if (process.env.NEXT_RUNTIME) return false;
+  // Works under tsx/ESM and CommonJS alike, but must be this exact script.
+  const p = process.argv[1]?.replace(/\\/g, "/") ?? "";
+  return p.endsWith("/worker.ts") || p.endsWith("/worker.js");
 }
 
 if (RUN_ONCE) {
@@ -100,7 +105,10 @@ if (RUN_ONCE) {
 } else if (isDirectRun()) {
   console.log("[betiq worker] started · pipeline every 10 minutes");
   setTimeout(
-    () => void runCycle().then(() => console.log("[worker] boot cycle done")),
+    () =>
+      void runCycle()
+        .then(() => console.log("[worker] boot cycle done"))
+        .catch((e) => console.error("[worker] boot cycle failed:", e)),
     4000
   );
   setInterval(

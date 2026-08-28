@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { AppShell } from "@/components/layout/app-shell";
 import { Card, Badge } from "@/components/ui/primitives";
+import { ApiSportsWidget } from "@/components/widgets/api-sports-widget";
 import { timeLabel } from "@/lib/utils";
 import { prisma } from "@/lib/db";
 import { sportsProvider } from "@/lib/sports";
@@ -98,6 +99,17 @@ export default async function FixturesPage({
           </Card>
         )}
       </div>
+
+      {/* Leagues directory — embeddable API-Football widget */}
+      <section className="mt-8">
+        <h2 className="text-xs font-bold uppercase tracking-widest text-muted">
+          Leagues directory · powered by API-Football
+        </h2>
+        <ApiSportsWidget
+          type="leagues"
+          className="card mt-3 overflow-hidden p-2"
+        />
+      </section>
     </AppShell>
   );
 }

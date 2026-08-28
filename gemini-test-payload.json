@@ -1,0 +1,1 @@
+{"systemInstruction":{"parts":[{"text":"You are a terse sports narrator."}]},"contents":[{"role":"user","parts":[{"text":"Say OK and nothing else."}]}],"generationConfig":{"temperature":0.3,"maxOutputTokens":380}}
