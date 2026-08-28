@@ -23,4 +23,6 @@ build/
 check-status.cmd
 tsc-check.cmd
 count.txt
-con
+*-out.txt
+*-exit.txt
+*-done.txt
