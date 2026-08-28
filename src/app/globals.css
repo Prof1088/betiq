@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  @apply bg-ink-850 text-slate-100 antialiased font-sans;
+}
+
+::selection {
+  background: rgba(0, 230, 118, 0.25);
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background: #1e2a44;
+  border-radius: 8px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@layer components {
+  .card {
+    @apply bg-surface border border-line rounded-2xl shadow-card;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider;
+  }
+  .label-xs {
+    @apply text-[11px] font-semibold uppercase tracking-[0.14em] text-muted;
+  }
+  .btn-accent {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-accent text-ink-900 font-bold px-5 py-3 text-sm transition hover:bg-accent-bright active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none;
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-line bg-transparent text-slate-100 font-semibold px-5 py-3 text-sm transition hover:border-accent hover:text-accent active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none;
+  }
+  .input-dark {
+    @apply w-full rounded-xl border border-line bg-ink-800 px-4 py-3 text-sm text-slate-100 placeholder:text-muted/60 outline-none focus:border-accent focus:ring-1 focus:ring-accent/40 transition;
+  }
+  .grid-metrics {
+    @apply grid grid-cols-2 lg:grid-cols-4 gap-3;
+  }
+}
+
+/* Recharts tooltip theming */
+.recharts-default-tooltip {
+  background-color: #101a30 !important;
+  border: 1px solid #1e2a44 !important;
+  border-radius: 12px !important;
+}
+.recharts-tooltip-label {
+  color: #8a97b4 !important;
+}
